@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Abhishek Mishra — Systems &amp; Agents</title>
-<meta name="description" content="Portfolio of Abhishek Mishra — Full-stack developer and AI systems engineer specializing in real-time WebSockets, distributed pipelines, and autonomous agent architectures.">
+<meta name="description" content="Portfolio of Abhishek Mishra — Full-stack developer and AI systems engineer building autonomous multi-agent pipelines, hybrid RAG tools, real-time 3D visualization, desktop AI assistants, and ML forecasting systems.">
 <meta name="author" content="Abhishek Mishra">
-<meta name="keywords" content="Abhishek Mishra, AI Agents, Full Stack, Realtime Dashboard, TypeScript, Node.js, Socket.io, Python, MCP">
+<meta name="keywords" content="Abhishek Mishra, AI Agents, Hybrid RAG, Model Context Protocol, MCP, Full Stack, Three.js, WebGL, GLSL, FastAPI, TypeScript, Node.js, Socket.io, Python, XGBoost, Supabase, Stripe">
 <meta property="og:title" content="Abhishek Mishra — Systems &amp; Agents">
-<meta property="og:description" content="I build the systems underneath the software: full-stack real-time platforms, autonomous AI agents, voice tools, and research pipelines.">
+<meta property="og:description" content="I build the systems underneath the software: autonomous AI agents, hybrid RAG pipelines, real-time 3D intelligence consoles, desktop AI assistants, full-stack SaaS platforms, and ML forecasting systems.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -134,12 +134,12 @@
     display:grid;
     grid-template-columns:1.1fr 0.9fr;
     align-items:center;
-    padding:0 6vw;
+    padding:96px 6vw 84px;
     z-index:2;
   }
   #hero-canvas{
     width:100%;
-    height:78vh;
+    height:min(72vh, 620px);
     position:relative;
     cursor:grab;
   }
@@ -166,7 +166,7 @@
     color:var(--wire);
     font-size:13.5px;
     letter-spacing:0.08em;
-    margin-bottom:22px;
+    margin-bottom:16px;
     display:flex;
     align-items:center;
     gap:12px;
@@ -179,7 +179,7 @@
     display:inline-block;
   }
   .hero h1{
-    font-size:clamp(42px, 6vw, 84px);
+    font-size:clamp(38px, 5.4vw, 78px);
     color:var(--paper);
     max-width:11ch;
   }
@@ -193,17 +193,18 @@
     transform:skewX(-6deg);
   }
   .hero p.lede{
-    margin-top:28px;
+    margin-top:20px;
     max-width:46ch;
-    font-size:17px;
+    font-size:16px;
     line-height:1.65;
     color:var(--paper-dim);
   }
   .hero-cta{
-    margin-top:40px;
+    margin-top:28px;
     display:flex;
     gap:18px;
     align-items:center;
+    flex-wrap:wrap;
   }
   .btn{
     position:relative;
@@ -250,7 +251,7 @@
 
   .scroll-cue{
     position:absolute;
-    bottom:48px;
+    bottom:18px;
     left:6vw;
     font-size:12px;
     color:var(--paper-dim);
@@ -344,21 +345,100 @@
   }
   .about-copy p strong{color:var(--paper); font-weight:500;}
 
+  /* -------- hero stats strip -------- */
+  .hero-stats{
+    margin-top:28px;
+    display:flex;
+    gap:34px;
+    flex-wrap:wrap;
+    border-top:1px solid var(--line);
+    padding-top:18px;
+    max-width:480px;
+  }
+  .hero-stat{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+  }
+  .hero-stat-num{
+    font-family:'Fraunces', serif;
+    font-size:28px;
+    color:var(--brass);
+    line-height:1;
+    font-weight:500;
+  }
+  .hero-stat-label{
+    font-size:11.5px;
+    letter-spacing:0.06em;
+    color:var(--paper-dim);
+    text-transform:uppercase;
+  }
+
+  /* -------- project filters -------- */
+  .project-filters{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:34px;
+  }
+  .filter-btn{
+    cursor:pointer;
+    background:transparent;
+    border:1px solid var(--line);
+    color:var(--paper-dim);
+    font-family:'Space Grotesk', sans-serif;
+    font-size:12.5px;
+    letter-spacing:0.03em;
+    padding:8px 15px;
+    border-radius:999px;
+    transition:all .25s ease;
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+  }
+  .filter-btn .filter-count{
+    font-size:11px;
+    opacity:0.65;
+  }
+  .filter-btn:hover{
+    border-color:rgba(201,138,62,0.55);
+    color:var(--paper);
+  }
+  .filter-btn.active{
+    background:rgba(201,138,62,0.14);
+    border-color:var(--brass);
+    color:var(--brass);
+    box-shadow:0 0 12px rgba(201,138,62,0.16);
+  }
+  .filter-btn.active .filter-count{
+    opacity:0.95;
+  }
+
   /* -------- projects -------- */
   .projects-list{display:flex; flex-direction:column;}
   .project{
     position:relative;
     display:grid;
-    grid-template-columns:0.5fr 1.5fr 1fr auto;
-    gap:36px;
-    padding:44px 20px;
+    grid-template-columns:0.62fr 1.4fr 1.05fr auto;
+    gap:32px;
+    padding:34px 20px;
     border-top:1px solid var(--line);
     align-items:center;
     cursor:pointer;
     border-radius:2px;
     transition:background .35s cubic-bezier(0.16, 1, 0.3, 1), transform .35s cubic-bezier(0.16, 1, 0.3, 1), border-color .35s ease;
   }
-  .projects-list .project:last-child{border-bottom:1px solid var(--line);}
+  .project.is-hidden{
+    display:none;
+  }
+  .project:not([data-href]){
+    cursor:default;
+  }
+  .project:not([data-href]) .project-arrow{
+    display:none;
+  }
+  .projects-list .project:last-child,
+  .project.is-last-visible{border-bottom:1px solid var(--line);}
   
   /* Project card interactive radial spotlight */
   .project::before{
@@ -379,28 +459,42 @@
     border-color:rgba(201,138,62,0.3);
   }
   .project .tag{
-    font-size:13px;
+    font-size:12.5px;
     color:var(--wire);
-    letter-spacing:0.04em;
+    letter-spacing:0.03em;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:7px;
+  }
+  .tag-line{
     display:flex;
     align-items:center;
     gap:8px;
   }
-  .project .tag::before{
+  .tag-line::before{
     content:'';
     display:inline-block;
     width:5px;height:5px;
     background:var(--wire);
     border-radius:50%;
     transition:transform .3s ease, background .3s ease;
+    flex-shrink:0;
   }
-  .project:hover .tag::before{
+  .project:hover .tag-line::before{
     transform:scale(1.6);
     background:var(--brass);
     box-shadow:0 0 8px var(--brass);
   }
+  .project-date{
+    font-size:11px;
+    letter-spacing:0.06em;
+    color:var(--paper-dim);
+    opacity:0.75;
+    text-transform:uppercase;
+  }
   .project h3{
-    font-size:26px;
+    font-size:24px;
     color:var(--paper);
     font-weight:500;
     transition:transform .3s cubic-bezier(0.16, 1, 0.3, 1), color .3s ease;
@@ -412,11 +506,12 @@
   .project p{
     color:var(--paper-dim);
     font-size:14.5px;
-    line-height:1.6;
+    line-height:1.62;
   }
   .project .stack{
-    margin-top:10px;
+    margin-top:9px;
     font-size:12.5px;
+    line-height:1.5;
     color:var(--wire);
   }
   .project-arrow{
@@ -435,7 +530,7 @@
   /* -------- skills -------- */
   .skills-wrap{
     display:grid;
-    grid-template-columns:repeat(3, 1fr);
+    grid-template-columns:repeat(2, 1fr);
     gap:1px;
     background:var(--line);
     border:1px solid var(--line);
@@ -613,20 +708,25 @@
   }
 
   /* Badge and micro-elements */
-  .badge-latest{
+  .badge-latest,
+  .badge-oss,
+  .badge-upgraded,
+  .badge-local{
     display:inline-flex;
     align-items:center;
     gap:6px;
-    background:rgba(201,138,62,0.12);
-    border:1px solid rgba(201,138,62,0.45);
-    color:var(--brass);
-    font-size:11px;
+    font-size:10.5px;
     letter-spacing:0.07em;
     text-transform:uppercase;
     padding:3px 9px;
     border-radius:2px;
-    margin-bottom:10px;
     font-weight:600;
+    white-space:nowrap;
+  }
+  .badge-latest{
+    background:rgba(201,138,62,0.12);
+    border:1px solid rgba(201,138,62,0.45);
+    color:var(--brass);
   }
   .badge-latest .badge-dot{
     width:6px;
@@ -635,6 +735,21 @@
     border-radius:50%;
     box-shadow:0 0 8px var(--active-green);
     animation:pulse-dot 1.8s infinite ease-in-out;
+  }
+  .badge-upgraded{
+    background:rgba(201,138,62,0.08);
+    border:1px solid rgba(201,138,62,0.35);
+    color:var(--brass);
+  }
+  .badge-oss{
+    background:rgba(74,122,140,0.12);
+    border:1px solid rgba(74,122,140,0.4);
+    color:#7FB2C4;
+  }
+  .badge-local{
+    background:rgba(169,163,152,0.06);
+    border:1px dashed rgba(169,163,152,0.35);
+    color:var(--paper-dim);
   }
   .project-links{
     display:flex;
@@ -707,6 +822,7 @@
     .skills-wrap{grid-template-columns:1fr;}
     .nav-links{gap:14px; font-size:12px;}
     .nav-email{display:none;}
+    .hero-stats{gap:22px;}
     .contact-card{flex-direction:column; align-items:flex-start; padding:24px 20px;}
     .contact-actions{width:100%;}
   }
@@ -718,7 +834,7 @@
 <canvas id="bg-canvas"></canvas>
 
 <nav>
-  <div class="nav-name"><span class="status-dot"></span>A. Mishra</div>
+  <div class="nav-name"><span class="status-dot"></span>Abhishek Mishra</div>
   <div class="nav-links">
     <a href="#about">About</a>
     <a href="#work">Work</a>
@@ -734,7 +850,7 @@
   <div class="hero-text reveal active">
     <div class="hero-kicker" data-scramble>CSE STUDENT · LUCKNOW, INDIA</div>
     <h1>I build the <em>systems</em><br>underneath the software.</h1>
-    <p class="lede">Second-year Computer Science &amp; Engineering student at Chandigarh University. I build full-stack real-time platforms, autonomous AI agents, voice tools, and research pipelines — the resilient working parts that power modern software behind the scenes.</p>
+    <p class="lede">Second-year Computer Science &amp; Engineering student at Chandigarh University. I build autonomous multi-agent pipelines, hybrid RAG tools, real-time 3D intelligence consoles, desktop AI assistants, full-stack SaaS platforms, and ML forecasting systems — the working machinery underneath modern software.</p>
     <div class="hero-cta">
       <a class="btn" href="#work">See the work</a>
       <a class="btn btn-email-hero" href="mailto:abhishem0919@gmail.com">
@@ -742,6 +858,20 @@
         abhishem0919@gmail.com
       </a>
       <a class="btn-ghost" href="https://github.com/Abhi1921-oss" target="_blank" rel="noopener">github.com/Abhi1921-oss ↗</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num">13</span>
+        <span class="hero-stat-label">Projects built</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">7</span>
+        <span class="hero-stat-label">GitHub repos</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">1</span>
+        <span class="hero-stat-label">Live prod app</span>
+      </div>
     </div>
   </div>
   <div id="hero-canvas">
@@ -753,7 +883,7 @@
 <section id="about">
   <div class="section-head reveal">
     <h2 data-scramble>About</h2>
-    <div class="sub">A short version of where I'm at, and what I'm actively building with full-stack TypeScript, Python, and systems languages.</div>
+    <div class="sub">A short version of where I'm at, and what I'm actively building across AI agents, hybrid RAG, full-stack systems, 3D WebGL, and ML pipelines.</div>
   </div>
   <div class="about-grid">
     <div class="reveal stagger-1">
@@ -762,41 +892,184 @@
         <div class="val">B.Tech, Computer Science &amp; Engineering — Chandigarh University, Lucknow campus. Currently in my second year.</div>
       </div>
       <div class="about-fact">
-        <div class="label">Languages &amp; DB</div>
-        <div class="val">TypeScript, JavaScript, Python, C++, and C. PostgreSQL, Prisma ORM, and Redis for data management.</div>
+        <div class="label">Languages &amp; Data</div>
+        <div class="val">TypeScript, JavaScript, Python, C++, C, and SQL. PostgreSQL, Supabase (RLS), Prisma ORM, ChromaDB, and SQLite.</div>
       </div>
       <div class="about-fact">
         <div class="label">Focus</div>
-        <div class="val">Full-stack real-time platforms, autonomous AI agents, voice tools, and production-ready backend systems.</div>
+        <div class="val">Autonomous multi-agent systems, hybrid RAG pipelines, real-time full-stack platforms, desktop &amp; voice AI assistants, 3D WebGL/GLSL visualization, and ML forecasting.</div>
       </div>
       <div class="about-fact">
         <div class="label">Recently</div>
-        <div class="val">Shipped Velozity — a real-time RBAC dashboard with WebSockets &amp; background cron jobs. Completed "How to Write and Publish a Scientific Paper," École Polytechnique.</div>
+        <div class="val">Built J.A.R.V.I.S. / RA.ONE desktop AI assistant (Dec 2026), an AQI forecasting pipeline over 14.3M+ CPCB rows, StudyCopilot cited RAG, God's Eye View 3D OSINT console, Repo RAG, a 3-agent WhatsApp sales pipeline, and upgraded Real Estate Research into a FastAPI + Supabase + Stripe SaaS. Completed "How to Write and Publish a Scientific Paper," École Polytechnique.</div>
       </div>
     </div>
     <div class="about-copy reveal stagger-2">
-      <p><strong>I like building the part most people never look at directly</strong> — the WebSocket gateway synchronizing live state, the agent that fetches and parses market data, the pipeline that turns unstructured queries into clean answers, or the voice layer that eliminates repetitive forms.</p>
-      <p>That spans from production full-stack systems like <em>Velozity</em> (real-time WebSocket collaboration and RBAC project tracking) to autonomous multi-agent research tools, US dental clinic voice interfaces, and Model Context Protocol (MCP) tool-calling agents.</p>
-      <p>Outside of coursework, I focus on turning ideas into battle-tested software that actually runs — clean protocols, resilient architectures, and thoughtful UX.</p>
+      <p><strong>I like building the part most people never look at directly</strong> — the hybrid BM25 + vector retrieval layer that verifies every quote, the SSE stream feeding a live 3D OSINT globe, the WebSocket gateway syncing RBAC state, or the multi-agent loop that discovers leads, builds demos, and sends outreach.</p>
+      <p>My recent work spans from desktop AI systems like <em>J.A.R.V.I.S. / RA.ONE</em> (multi-engine LLM routing, screen vision, biometric face auth, Windows automation) and <em>God's Eye View</em> (Three.js + GLSL sensor modes over live flight and orbital telemetry) to <em>Real Estate Research SaaS</em>, <em>Repo RAG</em>, <em>StudyCopilot</em>, <em>Velozity</em>, and a multi-horizon <em>XGBoost / SARIMAX AQI forecasting</em> pipeline.</p>
+      <p>Outside of coursework, I focus on turning ideas into working software end-to-end — clean protocols, verifiable outputs, resilient architectures, and thoughtful interfaces.</p>
     </div>
   </div>
 </section>
 
 <section id="work">
   <div class="section-head reveal">
-    <h2 data-scramble>Selected work</h2>
-    <div class="sub">Five projects that show the range — from real-time full-stack platforms and multi-agent systems to interface design.</div>
+    <h2 data-scramble>Everything I've built</h2>
+    <div class="sub">Thirteen projects across AI agents, hybrid RAG, real-time 3D visualization, full-stack SaaS, ML forecasting, voice tools, and interface craft — ordered newest first.</div>
   </div>
+
+  <div class="project-filters reveal" role="tablist" aria-label="Filter projects by category">
+    <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All <span class="filter-count">13</span></button>
+    <button class="filter-btn" data-filter="github" role="tab" aria-selected="false">GitHub Repos <span class="filter-count">7</span></button>
+    <button class="filter-btn" data-filter="ai" role="tab" aria-selected="false">AI Agents &amp; RAG <span class="filter-count">6</span></button>
+    <button class="filter-btn" data-filter="fullstack" role="tab" aria-selected="false">Full-Stack &amp; 3D <span class="filter-count">3</span></button>
+    <button class="filter-btn" data-filter="ml" role="tab" aria-selected="false">ML &amp; Voice <span class="filter-count">2</span></button>
+    <button class="filter-btn" data-filter="ui" role="tab" aria-selected="false">UI &amp; Web <span class="filter-count">2</span></button>
+  </div>
+
   <div class="projects-list">
-    <!-- Project 01: Latest Repo (Velozity) -->
-    <div class="project reveal stagger-1" data-href="https://github.com/Abhi1921-oss/velozity-realtime-dashboard">
+    <!-- Project 01: J.A.R.V.I.S. / RA.ONE Desktop AI Assistant -->
+    <div class="project reveal stagger-1" data-category="ai" data-visibility="local">
       <div class="tag">
-        <span class="badge-latest"><span class="badge-dot"></span>LATEST REPO</span>
-        <span>01 — Full-stack &amp; Real-Time</span>
+        <span class="badge-latest"><span class="badge-dot"></span>LATEST BUILD</span>
+        <span class="tag-line">01 — Desktop AI &amp; OS Agent</span>
+        <span class="project-date">Dec 2026 · Local build</span>
       </div>
       <div>
-        <h3>Velozity — Real-Time Dashboard</h3>
-        <div class="stack">React · TypeScript · Node.js · Express · Socket.io · PostgreSQL · Prisma · node-cron</div>
+        <h3>J.A.R.V.I.S. / RA.ONE — Desktop AI Assistant</h3>
+        <div class="stack">React 18 · Three.js · Framer Motion · Express 5 · Anthropic Claude SDK · NVIDIA Nemotron · face-api · Windows Native</div>
+      </div>
+      <p>Full desktop AI assistant evolved from the original RA.ONE prototype into a dual-persona 3D HUD (J.A.R.V.I.S. &amp; RA.ONE). Features multi-engine LLM routing (Claude tool-use, NVIDIA Nemotron text &amp; vision, Gemini fallback), live screen capture context, headless biometric face recognition, wake-word mode, hardware telemetry, weather/audio stations, and native Windows app launching &amp; system controls.</p>
+      <div class="project-arrow">↗</div>
+    </div>
+
+    <!-- Project 02: AQI Analysis & Forecasting -->
+    <div class="project reveal stagger-2" data-category="ml" data-visibility="local">
+      <div class="tag">
+        <span class="badge-local">Local build</span>
+        <span class="tag-line">02 — ML &amp; Time-Series</span>
+        <span class="project-date">Oct 2026</span>
+      </div>
+      <div>
+        <h3>AQI Analysis &amp; Forecasting (Delhi &amp; Lucknow)</h3>
+        <div class="stack">Python · XGBoost · SARIMAX · scikit-learn · SHAP · pandas · pyarrow · Plotly · Streamlit · pytest</div>
+      </div>
+      <p>End-to-end air quality forecasting pipeline processing 14.3M+ raw CPCB station rows (2017–2025) alongside Open-Meteo weather and CAMS reanalysis feeds into a clean 6,576-row daily panel. Compares persistence/seasonal-naive baselines, SARIMAX, and direct multi-horizon XGBoost models via walk-forward time-ordered cross-validation, served in a defensive Streamlit &amp; Plotly dashboard.</p>
+      <div class="project-arrow">↗</div>
+    </div>
+
+    <!-- Project 03: StudyCopilot -->
+    <div class="project reveal stagger-3" data-category="ai" data-visibility="local">
+      <div class="tag">
+        <span class="badge-local">Local build</span>
+        <span class="tag-line">03 — Cited RAG System</span>
+        <span class="project-date">Oct 2026</span>
+      </div>
+      <div>
+        <h3>StudyCopilot — Cited Study Assistant</h3>
+        <div class="stack">Python · Anthropic Claude · ChromaDB · BM25 + RRF · FastAPI · Streamlit · pypdf · Pydantic · pytest</div>
+      </div>
+      <p>Personal RAG study assistant (Milestone 1 complete) that ingests PDFs and notes with SHA-256 deduplication and page-preserving overlapping chunks. Fuses BM25 lexical and ChromaDB vector retrieval with Reciprocal Rank Fusion, returns Pydantic-validated Q&amp;A with verbatim quote verification tied to file + page number, auto-drops unverifiable quotes, and falls back gracefully to BM25 offline.</p>
+      <div class="project-arrow">↗</div>
+    </div>
+
+    <!-- Project 04: Real Estate Research SaaS -->
+    <div class="project reveal stagger-4" data-category="ai" data-visibility="github" data-href="https://github.com/Abhi1921-oss/real-estate-research-agent">
+      <div class="tag">
+        <span class="badge-upgraded">Upgraded SaaS</span>
+        <span class="tag-line">04 — Multi-Agent SaaS</span>
+        <span class="project-date">Sep 2026 · GitHub</span>
+      </div>
+      <div>
+        <h3>Real Estate Research SaaS</h3>
+        <div class="stack">Python · FastAPI · Supabase (Auth + RLS) · Stripe · APScheduler · Perplexity Sonar · Gemini · ReportLab</div>
+        <div class="project-links">
+          <a class="btn-ghost" href="https://github.com/Abhi1921-oss/real-estate-research-agent" target="_blank" rel="noopener">View repo →</a>
+        </div>
+      </div>
+      <p>Upgraded from a 2-city CLI research script into a multi-tenant SaaS backend covering 5 Indian metros (Pune, Lucknow, Mumbai MMR, Bengaluru, Delhi-NCR). Adds Supabase Auth &amp; Row-Level Security, daily cached market intelligence, live web-grounded LLM briefings (Perplexity Sonar &amp; Gemini), white-label PDF branding, APScheduler morning prewarm jobs, email digests, and Stripe subscription tiers (free / pro / agency).</p>
+      <div class="project-arrow">↗</div>
+    </div>
+
+    <!-- Project 05: God's Eye View -->
+    <div class="project reveal stagger-1" data-category="fullstack" data-visibility="github" data-href="https://github.com/Abhi1921-oss/gods-eye-view">
+      <div class="tag">
+        <span class="badge-oss">Open source</span>
+        <span class="tag-line">05 — 3D WebGL &amp; OSINT</span>
+        <span class="project-date">Sep 2026 · GitHub</span>
+      </div>
+      <div>
+        <h3>God's Eye View — 3D Spatial Intelligence</h3>
+        <div class="stack">React 19 · Three.js r186 · Custom GLSL Shaders · Zustand · Node.js · Express · SSE · Vite 8</div>
+        <div class="project-links">
+          <a class="btn-ghost" href="https://github.com/Abhi1921-oss/gods-eye-view" target="_blank" rel="noopener">View repo →</a>
+        </div>
+      </div>
+      <p>Real-time 3D OSINT globe streaming live flights (OpenSky ADS-B) with cockpit cam &amp; avionics HUD, Keplerian orbital propagation for reconnaissance &amp; comms satellites (ISS, Tiangong, KH-11, Starlink, GPS), earthquakes, wildfires, maritime &amp; conflict layers, a 250 km proximity radar sweep, and custom GLSL sensor modes (Optical, FLIR Thermal, NVG Phosphor, SAR Radar) via TTL-cached Express SSE.</p>
+      <div class="project-arrow">↗</div>
+    </div>
+
+    <!-- Project 06: Study Ledger -->
+    <div class="project reveal stagger-2" data-category="fullstack" data-visibility="local">
+      <div class="tag">
+        <span class="badge-local">Local build</span>
+        <span class="tag-line">06 — Productivity App</span>
+        <span class="project-date">Sep 2026</span>
+      </div>
+      <div>
+        <h3>Study Ledger — Tactile Study Planner</h3>
+        <div class="stack">Next.js 16 · React 19 · TypeScript · localStorage</div>
+      </div>
+      <p>Desk-inspired study planner built with the Next.js App Router, featuring subject filtering, prioritized task rows, an integrated focus timer, and client-side state persistence across sessions.</p>
+      <div class="project-arrow">↗</div>
+    </div>
+
+    <!-- Project 07: 3-Agent Website Sales Pipeline -->
+    <div class="project reveal stagger-3" data-category="ai" data-visibility="github" data-href="https://github.com/Abhi1921-oss/website-sales-pipeline">
+      <div class="tag">
+        <span class="badge-oss">Open source</span>
+        <span class="tag-line">07 — Autonomous Pipeline</span>
+        <span class="project-date">Sep 2026 · GitHub</span>
+      </div>
+      <div>
+        <h3>3-Agent Website Sales Pipeline</h3>
+        <div class="stack">Python · Anthropic Claude API · Google Places API · Meta WhatsApp Cloud API · pytest</div>
+        <div class="project-links">
+          <a class="btn-ghost" href="https://github.com/Abhi1921-oss/website-sales-pipeline" target="_blank" rel="noopener">View repo →</a>
+        </div>
+      </div>
+      <p>Three coordinated Python agents with shared JSON state and offline mock simulation mode: Agent 1 discovers local businesses without websites via Google Places (plus OpenStreetMap support), Agent 2 generates branded single-page HTML demo sites with Claude copy, and Agent 3 pitches demo links through the Meta WhatsApp Business Cloud API.</p>
+      <div class="project-arrow">↗</div>
+    </div>
+
+    <!-- Project 08: Repo RAG -->
+    <div class="project reveal stagger-4" data-category="ai" data-visibility="github" data-href="https://github.com/Abhi1921-oss/repo-rag">
+      <div class="tag">
+        <span class="badge-oss">Open source</span>
+        <span class="tag-line">08 — Codebase RAG Agent</span>
+        <span class="project-date">Sep 2026 · GitHub</span>
+      </div>
+      <div>
+        <h3>Repo RAG — Chat with Your GitHub Repos</h3>
+        <div class="stack">Python · Anthropic Claude · ChromaDB · BM25 + RRF · SQLite · FastAPI · Click &amp; Rich · GitHub Actions</div>
+        <div class="project-links">
+          <a class="btn-ghost" href="https://github.com/Abhi1921-oss/repo-rag" target="_blank" rel="noopener">View repo →</a>
+        </div>
+      </div>
+      <p>Codebase intelligence RAG pipeline paired with an autonomous Claude ReAct agent. Uses Python AST &amp; multi-language syntax chunking (JS/TS/Go/Java/C++ + heading-aware Markdown), a SHA-256 SQLite incremental embedding cache, hybrid dense + identifier-aware BM25 search with Reciprocal Rank Fusion, tool execution (<code>search_code</code>, <code>read_file</code>, <code>list_files</code>, <code>run_tests</code>), FastAPI Web UI, and Click/Rich CLI with CI.</p>
+      <div class="project-arrow">↗</div>
+    </div>
+
+    <!-- Project 09: Velozity -->
+    <div class="project reveal stagger-1" data-category="fullstack" data-visibility="github" data-href="https://github.com/Abhi1921-oss/velozity-realtime-dashboard">
+      <div class="tag">
+        <span class="badge-latest"><span class="badge-dot"></span>LIVE PROD</span>
+        <span class="tag-line">09 — Full-Stack &amp; Real-Time</span>
+        <span class="project-date">Sep 2026 · GitHub</span>
+      </div>
+      <div>
+        <h3>Velozity — Real-Time Client Dashboard</h3>
+        <div class="stack">React · TypeScript · Node.js · Express · Socket.io · PostgreSQL · Prisma · node-cron · Docker</div>
         <div class="project-links">
           <a class="btn-ghost" href="https://github.com/Abhi1921-oss/velozity-realtime-dashboard" target="_blank" rel="noopener">View repo →</a>
           <a class="btn-ghost live-badge-link" href="https://velozity-dashboard.onrender.com" target="_blank" rel="noopener">
@@ -805,52 +1078,47 @@
           </a>
         </div>
       </div>
-      <p>A production-grade, full-stack client project management platform featuring API-level Role-Based Access Control (RBAC), live WebSocket activity streams, presence tracking, automated background cron scheduling for overdue task evaluations, and URL-filtered state synchronization.</p>
+      <p>Production client project management platform featuring strict API-level RBAC, JWT access + bcrypt-hashed HttpOnly refresh token rotation, room-multiplexed Socket.io activity streams &amp; presence tracking, atomic <code>node-cron</code> overdue task evaluation, and shareable URL-filtered state synchronization.</p>
       <div class="project-arrow">↗</div>
     </div>
 
-    <!-- Project 02: Real Estate Research Agent -->
-    <div class="project reveal stagger-2" data-href="https://github.com/Abhi1921-oss/real-estate-research-agent">
-      <div class="tag">02 — Multi-agent system</div>
-      <div>
-        <h3>Real Estate Research Agent</h3>
-        <div class="stack">Python · BeautifulSoup · ReportLab · Multi-Agent Architecture</div>
-        <div class="project-links">
-          <a class="btn-ghost" href="https://github.com/Abhi1921-oss/real-estate-research-agent" target="_blank" rel="noopener">View repo →</a>
-        </div>
+    <!-- Project 10: Realtooth Dental Clinic Voice Agent -->
+    <div class="project reveal stagger-2" data-category="ml" data-visibility="local">
+      <div class="tag">
+        <span class="badge-local">Local build</span>
+        <span class="tag-line">10 — Applied AI &amp; Voice</span>
+        <span class="project-date">Sep 2026</span>
       </div>
-      <p>A multi-city daily research system that uses coordinated autonomous agents to scrape, track, and summarize real estate market activity across Pune and Lucknow, generating publication-ready structured PDF reports.</p>
+      <div>
+        <h3>Realtooth Dental Clinic Voice Agent</h3>
+        <div class="stack">JavaScript · Vite · Web Speech API · Conversational AI · Audio Visualizer</div>
+      </div>
+      <p>AI front-desk voice receptionist ("Riya") and interactive phone call simulator for Realtooth Dental Clinic (Gomti Nagar, Lucknow). Handles patient inquiries, emergency triage, appointment booking into a calendar store, WhatsApp chat preview, transcript logs, and live audio visualization.</p>
       <div class="project-arrow">↗</div>
     </div>
 
-    <!-- Project 03: Dental Clinic Voice Agent -->
-    <div class="project reveal stagger-3">
-      <div class="tag">03 — Applied AI &amp; Voice</div>
-      <div>
-        <h3>Dental Clinic Voice Agent</h3>
-        <div class="stack">Voice interface · Conversational AI · Speech-to-Text</div>
+    <!-- Project 11: Anu Makeover Studio -->
+    <div class="project reveal stagger-3" data-category="ui" data-visibility="local">
+      <div class="tag">
+        <span class="badge-local">Local build</span>
+        <span class="tag-line">11 — Client Website</span>
+        <span class="project-date">Sep 2026</span>
       </div>
-      <p>A voice agent built for a US-based dental clinic, engineered to handle patient inquiries, appointment scheduling, and intake workflows naturally without manual receptionist form-filling.</p>
-      <div class="project-arrow">→</div>
-    </div>
-
-    <!-- Project 04: RA.One Dashboard -->
-    <div class="project reveal stagger-4" data-href="https://github.com/Abhi1921-oss/UI-UX-website">
-      <div class="tag">04 — Interface Design</div>
       <div>
-        <h3>RA.One Dashboard</h3>
-        <div class="stack">Vanilla JS · HTML5 · Custom CSS · Web Animations</div>
-        <div class="project-links">
-          <a class="btn-ghost" href="https://github.com/Abhi1921-oss/UI-UX-website" target="_blank" rel="noopener">View repo →</a>
-        </div>
+        <h3>Anu Makeover Studio — Salon Website</h3>
+        <div class="stack">HTML5 · CSS3 · Vanilla JavaScript · SEO &amp; Open Graph</div>
       </div>
-      <p>A cyberpunk-styled AI assistant dashboard, built as a "digital villain" concept — dense, atmospheric, responsive, and crafted entirely from scratch without external CSS frameworks.</p>
+      <p>Responsive local business website built for a bridal makeover studio and luxury salon in Vrindavan Colony, Lucknow, featuring complete SEO meta tags, Open Graph cards, and service showcase layouts.</p>
       <div class="project-arrow">↗</div>
     </div>
 
-    <!-- Project 05: MCP Tool Agent -->
-    <div class="project reveal stagger-1" data-href="https://github.com/Abhi1921-oss/mcp-tool-agent">
-      <div class="tag">05 — Agent infrastructure</div>
+    <!-- Project 12: MCP Tool Agent -->
+    <div class="project reveal stagger-4" data-category="ai" data-visibility="github" data-href="https://github.com/Abhi1921-oss/mcp-tool-agent">
+      <div class="tag">
+        <span class="badge-oss">Open source</span>
+        <span class="tag-line">12 — Agent Infrastructure</span>
+        <span class="project-date">Aug 2026 · GitHub</span>
+      </div>
       <div>
         <h3>MCP Tool Agent</h3>
         <div class="stack">Python · Model Context Protocol (MCP) · Anthropic Claude API · pytest</div>
@@ -858,9 +1126,25 @@
           <a class="btn-ghost" href="https://github.com/Abhi1921-oss/mcp-tool-agent" target="_blank" rel="noopener">View repo →</a>
         </div>
       </div>
-      <div>
-        <p>A Python agent that connects to Model Context Protocol servers, discovers exposed tools dynamically, and orchestrates Claude to invoke them — built with both a client and an extensible example server as an end-to-end reference.</p>
+      <p>Protocol-native agent built on the official Python <code>mcp</code> SDK (<code>stdio</code> transport) that connects to multiple MCP servers concurrently, resolves tool name collisions via namespacing, loads Claude Desktop-compatible <code>mcp_servers.json</code> configs, and orchestrates multi-step tool calling behind a provider-agnostic <code>LLMClient</code> interface.</p>
+      <div class="project-arrow">↗</div>
+    </div>
+
+    <!-- Project 13: REXX Boutique Fashion Storefront -->
+    <div class="project reveal stagger-1" data-category="ui" data-visibility="github" data-href="https://github.com/Abhi1921-oss/UI-UX-website">
+      <div class="tag">
+        <span class="badge-oss">Open source</span>
+        <span class="tag-line">13 — Interface &amp; Motion</span>
+        <span class="project-date">Aug 2026 · GitHub</span>
       </div>
+      <div>
+        <h3>REXX — Boutique High-Fashion Storefront</h3>
+        <div class="stack">HTML5 · CSS3 · Vanilla JavaScript · Custom Cursor &amp; Parallax</div>
+        <div class="project-links">
+          <a class="btn-ghost" href="https://github.com/Abhi1921-oss/UI-UX-website" target="_blank" rel="noopener">View repo →</a>
+        </div>
+      </div>
+      <p>Monochrome editorial high-fashion storefront featuring a custom geometric cursor follower, parallax scrolling, and scroll-reveal animations crafted from scratch without external CSS frameworks. (Previously mislabeled here as RA.One — corrected to match the repo.)</p>
       <div class="project-arrow">↗</div>
     </div>
   </div>
@@ -869,39 +1153,54 @@
 <section id="skills">
   <div class="section-head reveal">
     <h2 data-scramble>Toolkit</h2>
-    <div class="sub">Technologies and frameworks I use for systems logic, distributed state, interfaces, and intelligent agents.</div>
+    <div class="sub">Languages, backends, AI architectures, ML pipelines, and graphics frameworks behind everything above.</div>
   </div>
   <div class="skills-wrap reveal">
     <div class="skill-cell">
       <h4>CORE LANGUAGES</h4>
       <ul>
         <li>TypeScript &amp; JavaScript (ES6+)</li>
-        <li>Python</li>
+        <li>Python (3.11+)</li>
         <li>C &amp; C++</li>
-        <li>SQL (PostgreSQL)</li>
+        <li>SQL (PostgreSQL &amp; SQLite)</li>
+        <li>GLSL Shaders</li>
         <li>HTML5 &amp; CSS3</li>
       </ul>
     </div>
     <div class="skill-cell">
-      <h4>FULL-STACK &amp; SYSTEMS</h4>
+      <h4>FULL-STACK, AUTH &amp; REAL-TIME</h4>
       <ul>
-        <li>Node.js &amp; Express</li>
-        <li>React &amp; Next.js</li>
-        <li>WebSockets (Socket.io)</li>
-        <li>Prisma ORM &amp; PostgreSQL</li>
-        <li>RBAC &amp; JWT (Refresh Rotation)</li>
-        <li>Background Cron Scheduling</li>
+        <li>React 18/19 &amp; Next.js 16</li>
+        <li>Node.js &amp; Express 5</li>
+        <li>FastAPI &amp; Uvicorn</li>
+        <li>Socket.io &amp; Server-Sent Events (SSE)</li>
+        <li>Supabase (Auth + RLS) &amp; Prisma ORM</li>
+        <li>RBAC, JWT Refresh Rotation &amp; Stripe Billing</li>
+        <li>APScheduler, node-cron &amp; Docker</li>
       </ul>
     </div>
     <div class="skill-cell">
-      <h4>AI &amp; AGENT ARCHITECTURES</h4>
+      <h4>AI, AGENTS &amp; RAG</h4>
       <ul>
-        <li>Autonomous Multi-Agent Systems</li>
+        <li>Autonomous Multi-Agent Pipelines</li>
         <li>Model Context Protocol (MCP)</li>
-        <li>Claude / Anthropic API</li>
-        <li>Voice Interfaces &amp; Conversational AI</li>
-        <li>Web Scraping &amp; Data Pipelines</li>
-        <li>Automated PDF Report Synthesis</li>
+        <li>Anthropic Claude, NVIDIA Nemotron &amp; Gemini</li>
+        <li>Hybrid RAG (ChromaDB + BM25 + RRF)</li>
+        <li>AST Chunking &amp; Quote Verification</li>
+        <li>Google Places &amp; Meta WhatsApp Cloud API</li>
+        <li>Automated White-Label PDF Generation</li>
+      </ul>
+    </div>
+    <div class="skill-cell">
+      <h4>DATA, ML &amp; INTERACTIVE</h4>
+      <ul>
+        <li>XGBoost, SARIMAX &amp; scikit-learn</li>
+        <li>SHAP Explainability &amp; Walk-Forward CV</li>
+        <li>pandas, pyarrow &amp; ReportLab</li>
+        <li>Streamlit &amp; Plotly Dashboards</li>
+        <li>Three.js (r186), WebGL &amp; Framer Motion</li>
+        <li>Biometric Face API (face-api) &amp; Voice UIs</li>
+        <li>Windows Native Automation &amp; Screen Vision</li>
       </ul>
     </div>
   </div>
@@ -1028,6 +1327,47 @@ function scrambleText(element){
 document.querySelectorAll('[data-scramble]').forEach(el => {
   el.addEventListener('mouseenter', () => scrambleText(el));
 });
+
+/* ============ Project Filter Tabs ============ */
+(function(){
+  const buttons = document.querySelectorAll('.filter-btn');
+  const cards = Array.from(document.querySelectorAll('.projects-list .project'));
+  if(!buttons.length || !cards.length) return;
+
+  function applyFilter(filter){
+    let lastVisible = null;
+    cards.forEach(card => {
+      card.classList.remove('is-last-visible');
+      const matches =
+        filter === 'all' ||
+        (filter === 'github' && card.dataset.visibility === 'github') ||
+        (card.dataset.category || '').split(/\s+/).includes(filter);
+
+      if(matches){
+        card.classList.remove('is-hidden');
+        card.classList.add('active');
+        lastVisible = card;
+      } else {
+        card.classList.add('is-hidden');
+      }
+    });
+    if(lastVisible) lastVisible.classList.add('is-last-visible');
+  }
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      applyFilter(btn.dataset.filter || 'all');
+    });
+  });
+
+  applyFilter('all');
+})();
 
 /* ============ Project Cards Mouse Spotlight & Click ============ */
 document.querySelectorAll('.project').forEach(card => {
