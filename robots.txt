@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abhi1921-oss.github.io/portfolio/sitemap.xml
